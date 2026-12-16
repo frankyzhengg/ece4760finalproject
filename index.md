@@ -1,5 +1,7 @@
 ---
 layout: default
+title: Julia Set Generator
+description: Cornell University | ECE 4760 | Fall 2026
 ---
 
 ## Introduction
