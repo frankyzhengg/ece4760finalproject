@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Julia Set Generator
-description: Cornell University | ECE 4760 | Fall 2026
+description: Fall 2026 | Franky Zheng, Kevin Montes-Salas
 ---
 
 ## Introduction
