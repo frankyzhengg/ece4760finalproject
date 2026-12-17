@@ -42,7 +42,7 @@ Each pixel on the 640 × 480 VGA display is mapped to a corresponding point on t
 
 For the typical Julia set constants used in our system, the escape condition is:
 
-**|zₙ| > 2**
+**\|zₙ\| > 2**
 
 To avoid the computationally expensive square root operation, this condition can instead be expressed as:
 
