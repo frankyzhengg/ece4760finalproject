@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Julia Set Generator
-description: Fall 2026 | Franky Zheng, Kevin Montes-Salas
+description: Fall 2026 | Franky Zheng (foz4), Kevin Montes-Salas (kom23)
 ---
 
 ## Introduction
