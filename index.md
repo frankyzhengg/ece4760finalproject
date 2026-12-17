@@ -5,7 +5,7 @@ description: Fall 2026 | Franky Zheng (foz4), Kevin Montes-Salas (kom23)
 ---
 
 <p align="center">
-    <img src="julia_set.png" alt="Julia Set" width="80%">
+    <img src="juliaset.png" alt="Julia Set" width="80%">
 </p>
 
 ## Introduction
