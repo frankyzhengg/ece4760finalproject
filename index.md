@@ -4,6 +4,10 @@ title: Julia Set Generator
 description: Fall 2026 | Franky Zheng (foz4), Kevin Montes-Salas (kom23)
 ---
 
+<p align="center">
+    <img src="julia_set.png" alt="Julia Set" width="80%">
+</p>
+
 ## Introduction
 
 Our project is a real-time Julia set generator that utilizes parallel and distributed computing to optimize rendering performance while allowing users to interactively explore fractals.
