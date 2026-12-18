@@ -81,7 +81,6 @@
 </head>
 <body>
   <header>
-    <p class="course">Cornell University · ECE 4760 · Fall 2026</p>
     <h1>Julia Set Generator</h1>
     <p class="authors">
       <span>Franky Zheng (foz4)</span>
@@ -114,7 +113,7 @@
         to navigate a cursor around the display, zoom in and out of the Julia set, and modify the
         Julia set constants to generate new fractals in real time. Additionally, users can switch
         between three computational configurations: single-core single-Pico, dual-core single-Pico,
-        and dual-core multi-Pico. This allows users to directly observe and compare the performance
+        and dual-core four-Pico. This allows users to directly observe and compare the performance
         improvements achieved through parallel and distributed computing.
       </p>
     </section>
@@ -137,7 +136,7 @@
         excellent opportunity to explore parallel and distributed computing.
       </p>
       <p>
-        With our rotary encoders, users can position a selection box anywhere on the VGA display
+        With our rotary encoders, users can position a zoom box anywhere on the VGA display
         and zoom in on the region inside it. They can also change the Julia set constant and
         compare rendering times across all three computational configurations.
       </p>
@@ -210,7 +209,7 @@
       <h4>Stage 2: User Interface and Encoder Functionality</h4>
       <p>
         Once the basic Julia set generator was functional, we introduced three rotary encoders to
-        provide an interactive user interface. These encoders allowed users to navigate a selection
+        provide an interactive user interface. These encoders allowed users to navigate a zoom
         box around the display, zoom in and out of the Julia set, and modify the real and imaginary
         components of the Julia set constant.
       </p>
@@ -240,7 +239,7 @@
         handles the VGA display.
       </p>
       <p>
-        By distributing the Julia set calculations across multiple microcontrollers and utilizing
+        By distributing the Julia set calculations across multiple Pico's and utilizing
         their dual-core capabilities, we aimed to further reduce rendering times. This
         implementation also introduced additional challenges associated with inter-Pico
         communication, workload distribution, and synchronization.
@@ -263,7 +262,7 @@
         the expense of additional hardware, wiring, and communication overhead. Unlike the
         dual-core single-Pico implementation, which allows both cores to access shared memory, the
         multi-Pico implementation requires computed pixel data to be transferred between separate
-        microcontrollers. Consequently, the performance improvement depends not only on
+        Pico's. Consequently, the performance improvement depends not only on
         computational speed but also on the efficiency of inter-Pico communication.
       </p>
       <p>
@@ -321,7 +320,7 @@
         Each frame begins with a short command going out to all four workers.
         We connected the controller’s UART1 transmit pin, GP4, to GP5 on every worker.
         All boards share a ground. With a 1 Mbaud UART configured for eight data bits,
-        no parity, and one stop bit, a 46-byte command takes about 0.46 ms to transmit.
+        no parity, and one stop bit.
       </p>
       <p>
         The return path carries much more data. Each worker drives its own SPI clock
@@ -344,12 +343,6 @@
           <tr><th scope="row">3</th><td>GP10 and GP11</td><td>GP26</td><td>GP27</td></tr>
         </tbody>
       </table>
-      <p>
-        All four workers run the same firmware. Each reads two jumper pins at startup.
-        Grounding GP10 adds 1 to the worker ID and grounding GP11 adds 2. We leave
-        the other ID pins open so their pull-ups hold them high.
-      </p>
-
       <h3>VGA Output</h3>
       <p>
         We adapted the <a href="#vga-demo">Cornell VGA animation demo</a> for our
@@ -386,7 +379,7 @@
         the squared magnitude with the escape threshold before reducing the precision.
       </p>
       <p>
-        A lookup table converts the iteration count into a color. Counts 0–15 map
+        A lookup table converts the iteration count into a color. Iterations 0–15 map
         to black, 16–31 to cyan, 32–47 to light blue, 48–63 to blue, and 64 to
         dark blue. We pack the even pixel into the low four bits of a byte and
         the odd pixel into the high four bits. A 640-pixel row therefore occupies
@@ -398,11 +391,11 @@
         GPIO interrupts sample both encoder signals together. A transition table
         tracks the direction of movement and accumulates changes until the knob
         returns to a resting position. We poll the push switches every 10 ms and
-        ignore repeated presses for 200 ms to prevent contact bounce from switching
+        ignore repeated presses for 200 ms to prevent debouncing from switching
         modes more than once.
       </p>
       <p>
-        Moving the selection box does not require a new fractal. Core 1 draws its
+        Moving the zoom box does not require a new fractal. Core 1 draws its
         outline by applying an exclusive OR (XOR) mask to the pixels underneath.
         Applying the same mask a second time restores their original colors.
         Core 0 waits for the outline to disappear before starting a new frame.
@@ -411,7 +404,7 @@
         The box and display have the same 4:3 aspect ratio. A zoom multiplies the
         pixel spacing by 120/640, enlarging the selected region by about 5.33×.
         We save the box position and the point that stays fixed during each zoom
-        so the user can return to the previous view. The firmware allows seven
+        so the user can return to the previous view. The program allows seven
         full jumps before the pixel spacing would fall below four Q4.27 increments.
       </p>
 
