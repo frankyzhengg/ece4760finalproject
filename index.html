@@ -60,6 +60,16 @@
     tbody th { font-weight: 500; }
     td { white-space: nowrap; }
     table + p { margin-top: 1rem; }
+    .project-photo {
+      display: block;
+      width: 100%;
+      max-width: 40rem;
+      height: auto;
+      margin: 1.35rem auto 1.65rem;
+      border-radius: .45rem;
+      break-inside: avoid;
+    }
+    header .project-photo { margin: 1.5rem auto 0; }
     @media (max-width: 32rem) {
       header { padding-top: 2rem; }
       .authors { flex-direction: column; }
@@ -86,6 +96,9 @@
       <span>Franky Zheng (foz4)</span>
       <span>Kevin Montes-Salas (kom23)</span>
     </p>
+    <img class="project-photo" width="1550" height="847"
+         alt="A branching blue and cyan Julia set on the VGA monitor."
+         src="images/first_frame.jpg">
   </header>
 
   <nav aria-label="Report sections">
@@ -245,6 +258,10 @@
         communication, workload distribution, and synchronization.
       </p>
 
+      <img class="project-photo" width="1554" height="1133" loading="lazy"
+           alt="Five Pico boards wired to the VGA connector and the three-knob control panel."
+           src="images/hardware.jpg">
+
       <h3>Hardware and Software Tradeoffs</h3>
       <p>
         One of the primary considerations throughout our project was the tradeoff between
@@ -295,6 +312,10 @@
         For diagrams of the A and B signals in both directions, see
         <a href="https://vanhunteradams.com/Pico/Galton/Rotary_Encoder.html">How does a rotary encoder work?</a>
       </p>
+      <img class="project-photo" width="1134" height="615" loading="lazy"
+           alt="Three rotary encoders mounted side by side and wired to a Pico on a breadboard."
+           src="images/encoders.jpg">
+
       <table class="connections">
         <caption>Encoder connections on the master Pico</caption>
         <thead>
@@ -409,6 +430,10 @@
         so the user can return to the previous view. The program allows seven
         full jumps before the pixel spacing would fall below four Q4.27 increments.
       </p>
+
+      <img class="project-photo" width="1317" height="820" loading="lazy"
+           alt="A rectangular zoom box around a blue region of the Julia set on the monitor."
+           src="images/zoom.jpg">
 
       <h3>Dividing the Work Between Cores</h3>
       <p>
