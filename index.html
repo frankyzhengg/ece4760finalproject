@@ -32,7 +32,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: .4rem 1.4rem;
+      gap: .4rem .75rem;
       padding: .85rem 0;
       border-block: 1px solid #d6dce4;
     }
@@ -116,6 +116,7 @@
     <a href="#software">Software</a>
     <a href="#results">Results</a>
     <a href="#conclusion">Conclusion</a>
+    <a href="#appendices">Appendices</a>
     <a href="#references">References</a>
   </nav>
 
@@ -634,8 +635,68 @@
       </p>
     </section>
 
+    <section id="appendices">
+      <h2>Appendix A. Permissions</h2>
+      <p>The group approves this report for inclusion on the course website.</p>
+      <p>The group does not approve the video for inclusion on the course YouTube channel.</p>
+    </section>
+
+    <section id="source-code">
+      <h2>Appendix B. Source Code</h2>
+      <p><a href="julia_source.zip" download>Download the source code (ZIP)</a></p>
+      <ul>
+        <li><code>animation.c</code> reads the encoders, assigns rows to the workers, and controls the VGA display on the master Pico.</li>
+        <li><code>julia_worker.c</code> calculates each worker’s assigned rows and sends them back to the master in order.</li>
+        <li><code>julia_common.h</code> defines the frame commands and rendering functions shared by the master and workers.</li>
+        <li><code>spi_rx.pio</code> receives pixel data from the workers over SPI on the master Pico.</li>
+        <li><code>CMakeLists.txt</code> builds separate programs for the master and worker Picos.</li>
+      </ul>
+      <p>
+        Extract the ZIP into a copy of <code>VGA_Graphics/Animation_Demo</code>
+        from the <a href="https://github.com/vha3/Hunter-Adams-RP2040-Demos">course demo repository</a>.
+        Replace files with matching names. Keep the demo’s <code>VGA</code> folder,
+        <code>pico_sdk_import.cmake</code> and <code>pt_cornell_rp2040_v1_4.h</code>
+        alongside <code>animation.c</code>.
+      </p>
+      <p>
+        Before building, open <code>VGA/vga16_graphics_v3.c</code>. Comment out
+        <code>#define DOUBLE_BUFFER_60</code> and uncomment
+        <code>#define DOUBLE_BUFFER_NONE</code>. Leave <code>DOUBLE_BUFFER_30</code>
+        commented out so the program draws directly into the single visible framebuffer.
+      </p>
+    </section>
+
+    <section id="schematics">
+      <h2>Appendix C. Hardware Schematics</h2>
+      <p>Hardware schematics will be added here.</p>
+      <!-- Replace the paragraph above with the image below once the schematic is in images/.
+      <img class="project-photo" src="images/hardware_schematic.png"
+           alt="Wiring between the master Pico, four worker Picos, rotary encoders, and VGA connector.">
+      -->
+    </section>
+
+    <section id="contributions">
+      <h2>Appendix D. Team Contributions</h2>
+      <p>Franky Zheng and Kevin Montes-Salas contributed equally to the project.</p>
+      <ul>
+        <li>
+          <strong>Franky Zheng</strong> implemented the single-core and dual-core
+          versions of the Julia set renderer on one Pico. He developed the on-screen
+          drawing interface, wrote the rotary encoder code, and soldered the encoders
+          onto a separate board.
+        </li>
+        <li>
+          <strong>Kevin Montes-Salas</strong> implemented the Julia set calculations
+          and the zoom box. He designed a way to divide rows between the two cores
+          and synchronize their results. He also implemented the four-worker system,
+          using UART to send commands to the workers and SPI to return pixel data
+          to the master.
+        </li>
+      </ul>
+    </section>
+
     <section id="references">
-      <h2>References</h2>
+      <h2>Appendix E. References</h2>
       <ol>
         <li id="vga-demo">
           V. Hunter Adams and Bruce Land.
