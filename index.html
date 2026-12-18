@@ -431,7 +431,7 @@
 
       <h3>Returning Rows in Order</h3>
       <p>
-        The controller broadcasts the frame ID, row assignments, viewing coordinates,
+        The master broadcasts the frame ID, row assignments, viewing coordinates,
         constant, iteration limit, and core count. Each worker looks for two
         synchronization bytes and checks the command checksum before accepting it.
       </p>
@@ -443,7 +443,7 @@
         same transfer.
       </p>
       <p>
-        On the controller, each worker has a dedicated PIO1 state machine and two
+        On the master, each worker has a dedicated PIO1 state machine and two
         direct memory access (DMA) channels. The first channel writes 80 words into
         the current row. The second loads the address of the next assigned row and
         restarts the transfer. The processors can continue computing while hardware
@@ -455,14 +455,14 @@
         A brief spike on a clock wire can add an extra bit and shift the colors
         of every pixel that follows. The PIO receiver ignores part of each clock
         phase after an edge and counts the bits received. In four-worker mode,
-        each link should carry 120 × 320 × 8 = 307,200 bits per frame. The controller
-        retries a frame with a bad count and drops a link after three consecutive
+        each wire should carry 120 × 320 × 8 = 307,200 bits per frame. The controller
+        retries a frame with a bad count and drops a connection after three consecutive
         count errors. This test cannot detect an incorrect bit if the count stays the same.
       </p>
       <p>
         If a worker makes no row progress for 300 ms, the controller aborts that frame
         and redistributes the rows among the remaining workers. The controller LED
-        indicates a dropped link. If no workers remain, the controller renders locally.
+        indicates a dropped connection. If no workers remain, the master renders everything.
       </p>
     </section>
 
@@ -472,7 +472,7 @@
       <h3>Rendering Performance</h3>
       <p>
         We compared the three modes using our final full-screen color test. The
-        controller starts its timer after removing the selection box and stops it
+        master starts its timer after removing the selection box and stops it
         before replacing the status text. In multi-Pico mode, this interval includes
         setting up the receivers, issuing the command, collecting the rows, and
         checking the bit counts.
@@ -485,19 +485,19 @@
         <tbody>
           <tr><th scope="row">Single core, one Pico</th><td>3.6737 s</td><td>1.00×</td></tr>
           <tr><th scope="row">Dual core, one Pico</th><td>1.791 s</td><td>2.05×</td></tr>
-          <tr><th scope="row">Four dual-core workers and one controller</th><td>0.396 s</td><td>9.28×</td></tr>
+          <tr><th scope="row">Four dual-core workers and one master</th><td>0.396 s</td><td>9.28×</td></tr>
         </tbody>
       </table>
       <p>
         We calculated speedup by dividing the single-core time by each measured time.
         Adding the second core roughly halved the wait. The four-worker system
         finished in 396 ms, a <strong>9.28× speedup</strong> over one core and a
-        <strong>4.52× speedup</strong> over two cores on one board.
+        <strong>4.52× speedup</strong> over two cores on one Pico.
       </p>
       <p>
         The eight worker cores achieved more than an eightfold speedup in this test.
         Several things changed together. The worker program runs from SRAM, the
-        controller handles the display, and workers transmit completed rows while
+        master handles the display, and workers transmit completed rows while
         calculating later ones. The measurements do not isolate the contribution of
         each change. Views where most points escape early may show a smaller gain.
       </p>
@@ -511,7 +511,7 @@
 
       <h3>Accuracy and Row Coverage</h3>
       <p>
-        A separate software check compared the firmware’s fixed-point renderer with a
+        A separate software check compared the fixed-point renderer with a
         double-precision calculation on a computer. Both used the startup view,
         <i>c</i> = −0.12 + 0.86<i>i</i>, the 64-iteration limit, and the same color
         thresholds. The two calculations assigned the same color to
@@ -519,16 +519,16 @@
         differences can change when a point crosses an escape or color threshold.
       </p>
       <p>
-        We also checked the firmware’s row assignment functions with one, two, three,
+        We also checked the programs row assignment functions with one, two, three,
         and four active workers. Each configuration assigned every row from 0 through
         479 exactly once. These software checks cover the arithmetic and row mapping.
-        Testing signal quality on the physical links would require separate measurements.
+        Testing signal quality on the physical wire would require separate measurements.
       </p>
 
       <h3>Display Problems and Usability</h3>
       <p>
         Early in the project, our VGA-to-DisplayPort setup failed to produce a usable
-        picture, so we switched to a VGA monitor. We later traced a flashing image
+        picture, so we switched back to a VGA monitor. We later traced a flashing image
         to automatic switching between display buffers. The final program uses manual
         buffer control and writes to the visible buffer. This stopped the automatic
         switching, although users can still see rows change while a frame renders.
@@ -543,9 +543,7 @@
 
       <h3>Safety and Accessibility</h3>
       <p>
-        We used a common ground and series resistors on the VGA color outputs.
-        Each worker drives a separate pair of wires, so two workers never drive
-        the same return line. The knob panel gives users a place to interact with
+        The seperate encoder board gives users a place to interact with
         the system away from the breadboard wiring.
       </p>
       <p>
