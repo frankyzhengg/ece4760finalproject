@@ -424,8 +424,8 @@
         the squared magnitude with the escape threshold before reducing the precision.
       </p>
       <p>
-        A lookup table converts the iteration count into a color. Iterations 0–15 map
-        to black, 16–31 to cyan, 32–47 to light blue, 48–63 to blue, and 64 to
+        A lookup table converts the iteration count into a color. Iterations 0-15 map
+        to black, 16-31 to cyan, 32-47 to light blue, 48-63 to blue, and 64 to
         dark blue. We pack the even pixel into the low four bits of a byte and
         the odd pixel into the high four bits. A 640-pixel row therefore occupies
         320 bytes.
@@ -593,22 +593,6 @@
         The four links operate simultaneously, so the ideal transfer time for the
         whole frame is also 20.48 ms. Actual transfers have gaps while workers
         finish rows, and some of the transfer time overlaps computation.
-      </p>
-
-      <h3>Accuracy and Row Coverage</h3>
-      <p>
-        A separate software check compared the fixed-point renderer with a
-        double-precision calculation on a computer. Both used the startup view,
-        <i>c</i> = −0.12 + 0.86<i>i</i>, the 64-iteration limit, and the same color
-        thresholds. The two calculations assigned the same color to
-        <strong>307,193 of 307,200 pixels</strong>. Seven differed. Small rounding
-        differences can change when a point crosses an escape or color threshold.
-      </p>
-      <p>
-        We also checked the programs row assignment functions with one, two, three,
-        and four active workers. Each configuration assigned every row from 0 through
-        479 exactly once. These software checks cover the arithmetic and row mapping.
-        Testing signal quality on the physical wire would require separate measurements.
       </p>
 
       <h3>Display Problems and Usability</h3>
