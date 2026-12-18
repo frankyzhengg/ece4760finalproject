@@ -513,6 +513,43 @@
         and redistributes the rows among the remaining workers. The master LED
         indicates a dropped connection. If no workers remain, the master renders everything.
       </p>
+
+      <h3>How We Used AI</h3>
+      <p>
+        We first used AI to work out how to calculate <i>z</i>² + <i>c</i> without
+        using C’s <code>&lt;complex.h&gt;</code> header. It helped us expand the
+        equation into separate calculations for the real and imaginary parts
+        that we could implement using fixed-point arithmetic.
+      </p>
+      <p>
+        When we added the worker Picos, we used AI to compare sending rows
+        and columns. On our 640 × 480 display, a row contains 640 pixels and
+        a column contains 480. Sending one row at a time gives each worker
+        more pixels to compute per transfer and reduces the number of transfers
+        per frame from 640 to 480. We wanted to spread the cost of starting
+        each transfer over more pixels so communication would not limit
+        rendering speed.
+      </p>
+      <p>
+        We relied heavily on AI to write <code>spi_rx.pio</code>. We had little
+        experience with PIO and were unsure how to use it to receive data from
+        four workers, each with its own clock. Using existing PIO code as a
+        starting point, AI helped us write a receiver that samples one bit
+        on each rising edge of a worker’s clock.
+      </p>
+      <p>
+        AI also helped us make our C code easier to read by grouping related
+        parameters into structs. For example, we pass the viewing coordinates,
+        Julia set constant, iteration limit, and row assignments together in a
+        <code>FrameCmd</code> struct instead of passing each value separately.
+      </p>
+      <p>
+        We used AI to troubleshoot a problem where some rows came back from
+        the workers with the wrong colors. We traced the problem to the two
+        laptops powering the Picos. The boards connected to different laptops
+        did not share a common ground. Connecting their grounds resolved the
+        color errors.
+      </p>
     </section>
 
     <section id="results">
@@ -654,15 +691,12 @@
       <p>
         Extract the ZIP into a copy of <code>VGA_Graphics/Animation_Demo</code>
         from the <a href="https://github.com/vha3/Hunter-Adams-RP2040-Demos">course demo repository</a>.
-        Replace files with matching names. Keep the demo’s <code>VGA</code> folder,
-        <code>pico_sdk_import.cmake</code> and <code>pt_cornell_rp2040_v1_4.h</code>
-        alongside <code>animation.c</code>.
+        Replace files with matching names.
       </p>
       <p>
         Before building, open <code>VGA/vga16_graphics_v3.c</code>. Comment out
         <code>#define DOUBLE_BUFFER_60</code> and uncomment
-        <code>#define DOUBLE_BUFFER_NONE</code>. Leave <code>DOUBLE_BUFFER_30</code>
-        commented out so the program draws directly into the single visible framebuffer.
+        <code>#define DOUBLE_BUFFER_NONE</code>.
       </p>
     </section>
 
