@@ -70,6 +70,14 @@
       break-inside: avoid;
     }
     header .project-photo { margin: 1.5rem auto 0; }
+    .screen-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+      gap: 1rem;
+      margin: 1.35rem auto 1.65rem;
+      break-inside: avoid;
+    }
+    .screen-pair .project-photo { margin: 0 auto; }
     @media (max-width: 32rem) {
       header { padding-top: 2rem; }
       .authors { flex-direction: column; }
@@ -203,6 +211,19 @@
         changing the boundaries of the complex plane allows us to zoom in and out of specific
         regions of the fractal.
       </p>
+
+      <div class="screen-pair">
+        <a href="images/julia_image_seven.png">
+          <img class="project-photo" width="1280" height="960" loading="lazy"
+               alt="Julia set with large blue lobes for c = −0.12 + 0.74i."
+               src="images/julia_image_seven.png">
+        </a>
+        <a href="images/julia_image_nine.png">
+          <img class="project-photo" width="1280" height="960" loading="lazy"
+               alt="Julia set with two curling spirals for c = 0.28 + 0.01i."
+               src="images/julia_image_nine.png">
+        </a>
+      </div>
 
       <h3>Logical Structure</h3>
       <p>
@@ -567,6 +588,19 @@
         rendering every intermediate value. The display also showed the zoom click
         count, which made it easier to tell when the next zoom would occur.
       </p>
+
+      <div class="screen-pair">
+        <a href="images/julia_image_one.png">
+          <img class="project-photo" width="1280" height="960" loading="lazy"
+               alt="Edit mode shows the proposed value of c in yellow and prompts the user to press X to apply it."
+               src="images/julia_image_one.png">
+        </a>
+        <a href="images/julia_image_eight.png">
+          <img class="project-photo" width="1280" height="960" loading="lazy"
+               alt="The zoom box outlines the selected region after six of the ten clicks needed to zoom in."
+               src="images/julia_image_eight.png">
+        </a>
+      </div>
 
       <h3>Safety and Accessibility</h3>
       <p>
