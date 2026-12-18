@@ -294,7 +294,7 @@
         contacts connected to ground.
       </p>
       <table class="connections">
-        <caption>Encoder connections on the controller Pico</caption>
+        <caption>Encoder connections on the master Pico</caption>
         <thead>
           <tr><th scope="col">Encoder</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Switch</th></tr>
         </thead>
@@ -312,24 +312,24 @@
           adjust the real part and Y to adjust the imaginary part. Each click changes
           the selected value by 0.01 within the range −2 to 2. Press X again to apply both changes.</li>
         <li><strong>Compare render times.</strong> Press Y to cycle through the three
-          modes. The controller keeps the current view and constant and redraws the frame.</li>
+          modes. The master keeps the current view and constant and redraws the frame.</li>
       </ul>
 
       <h3>Communication Between Picos</h3>
       <p>
         Each frame begins with a short command going out to all four workers.
-        We connected the controller’s UART1 transmit pin, GP4, to GP5 on every worker.
+        We connected the master UART1 transmit pin, GP4, to GP5 on every worker.
         All boards share a ground. With a 1 Mbaud UART configured for eight data bits,
         no parity, and one stop bit.
       </p>
       <p>
         The return path carries much more data. Each worker drives its own SPI clock
-        on GP2 and sends pixel data on GP3 at 15 MHz in mode 3. The system controller
+        on GP2 and sends pixel data on GP3 at 15 MHz in mode 3. The master
         listens to all four links. Giving each worker its own clock lets it send a row
         as soon as the data is available.
       </p>
       <table class="connections">
-        <caption>Worker identification and SPI inputs on the controller</caption>
+        <caption>Worker identification and SPI inputs on the master</caption>
         <thead>
           <tr>
             <th scope="col">Worker</th><th scope="col">Grounded ID pins</th>
@@ -426,7 +426,7 @@
         The same idea extends to four workers. Worker 0 calculates rows 0, 4, 8, 12
         and so on. Its first core calculates rows 0, 8, 16 and its second core
         calculates rows 4, 12, 20. Each board handles 120 rows, or 60 per core.
-        The controller uses its own cores for coordination and display work in this mode.
+        The master uses its own cores for coordination and display work in this mode.
       </p>
 
       <h3>Returning Rows in Order</h3>
@@ -455,13 +455,13 @@
         A brief spike on a clock wire can add an extra bit and shift the colors
         of every pixel that follows. The PIO receiver ignores part of each clock
         phase after an edge and counts the bits received. In four-worker mode,
-        each wire should carry 120 × 320 × 8 = 307,200 bits per frame. The controller
+        each wire should carry 120 × 320 × 8 = 307,200 bits per frame. The master
         retries a frame with a bad count and drops a connection after three consecutive
         count errors. This test cannot detect an incorrect bit if the count stays the same.
       </p>
       <p>
-        If a worker makes no row progress for 300 ms, the controller aborts that frame
-        and redistributes the rows among the remaining workers. The controller LED
+        If a worker makes no row progress for 300 ms, the master aborts that frame
+        and redistributes the rows among the remaining workers. The master LED
         indicates a dropped connection. If no workers remain, the master renders everything.
       </p>
     </section>
